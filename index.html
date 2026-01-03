@@ -1,0 +1,49 @@
+<!-- index.html (User Page) -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Photo Page</title>
+</head>
+<body>
+
+<h3>My Photo</h3>
+
+<img src="https://via.placeholder.com/300" alt="Photo">
+
+<script>
+  // Get user IP and store for admin (demo purpose using localStorage)
+  fetch("https://api.ipify.org?format=json")
+    .then(res => res.json())
+    .then(data => {
+      localStorage.setItem("userIP", data.ip);
+    });
+</script>
+
+</body>
+</html>
+
+
+<!-- admin.html (Admin Panel) -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel</title>
+</head>
+<body>
+
+<h2>Admin Panel</h2>
+
+<h3>User Photo</h3>
+<img src="https://via.placeholder.com/300" alt="User Photo">
+
+<h3>User IP Address</h3>
+<p id="ip">Loading...</p>
+
+<script>
+  // Show stored user IP
+  const ip = localStorage.getItem("userIP");
+  document.getElementById("ip").innerText = ip ? ip : "No user data found";
+</script>
+
+</body>
+</html>
